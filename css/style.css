@@ -1,0 +1,179 @@
+/* ===== 1. RENKLER (buradan değiştirince tüm site değişir) ===== */
+:root {
+  --arka-plan: #eef1f6;
+  --yuzey: #ffffff;
+  --yazi: #1f2437;
+  --ana-renk: #2e3a6e;   /* gece mavisi */
+  --vurgu: #f2b843;      /* okuma lambası sarısı */
+}
+
+/* ===== 2. GENEL AYARLAR ===== */
+* {
+  box-sizing: border-box;   /* iç boşluk genişliği taşırmasın */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, serif;
+  line-height: 1.7;
+  background: var(--arka-plan);
+  color: var(--yazi);
+}
+
+img {
+  max-width: 100%;   /* görseller kutusundan taşmasın */
+  display: block;
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+/* ===== 3. ÜST KISIM VE MENÜ ===== */
+header {
+  background: var(--ana-renk);
+  color: white;
+  text-align: center;
+  padding: 32px 16px 16px;
+}
+
+nav {
+  display: flex;             /* bağlantıları yan yana dizer */
+  justify-content: center;
+  flex-wrap: wrap;           /* sığmazsa alt satıra geçer */
+  gap: 24px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 6px 4px;
+  border-bottom: 3px solid transparent;
+}
+
+nav a:hover,
+nav a.aktif {                /* fareyle üzerine gelinen ve açık sayfa */
+  border-bottom-color: var(--vurgu);
+}
+
+/* ===== 4. ANA İÇERİK ===== */
+main {
+  max-width: 1000px;
+  margin: 0 auto;            /* ortalar */
+  padding: 40px 20px;
+}
+
+section {
+  margin-bottom: 48px;
+}
+
+/* ===== 5. KİTAP KARTLARI ===== */
+.kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.kart {
+  background: var(--yuzey);
+  padding: 16px;
+  border-left: 8px solid var(--ana-renk);   /* kitap sırtı görünümü */
+  border-radius: 4px 12px 12px 4px;
+  transition: transform 0.2s;
+}
+
+.kart:hover {
+  transform: translateY(-4px);   /* kart hafifçe yükselir */
+}
+
+.kart img {
+  width: 100%;
+  aspect-ratio: 2 / 3;           /* tüm kapaklar aynı oranda */
+  object-fit: cover;
+  margin-bottom: 12px;
+}
+
+/* ===== 6. FORM ===== */
+form {
+  display: flex;
+  flex-direction: column;        /* alanlar alt alta */
+  gap: 8px;
+  max-width: 500px;
+  margin: 0 auto;
+  background: var(--yuzey);
+  padding: 24px;
+  border-radius: 12px;
+}
+
+input,
+textarea {
+  font: inherit;
+  padding: 10px;
+  border: 1px solid #8b91a7;
+  border-radius: 6px;
+}
+
+button {
+  font: inherit;
+  font-weight: bold;
+  background: var(--vurgu);
+  color: var(--yazi);
+  border: none;
+  border-radius: 6px;
+  padding: 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(0.92);
+}
+
+/* Klavyeyle gezinirken seçili öğe belli olsun */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--vurgu);
+  outline-offset: 2px;
+}
+
+/* ===== 7. ALT BİLGİ ===== */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: var(--ana-renk);
+  color: white;
+}
+
+/* ===== 8. TELEFON EKRANI ===== */
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  main {
+    padding: 24px 14px;
+  }
+}
+
+/* ===== 9. BUTONLAR (bağlantıları düğme gibi gösterir) ===== */
+.buton {
+  display: inline-block;          /* iç boşluk ve boyut uygulanabilsin */
+  margin-top: 8px;
+  padding: 10px 20px;
+  background: var(--ana-renk);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.buton:hover {
+  background: var(--vurgu);       /* üzerine gelince sarıya döner */
+  color: var(--yazi);
+}
