@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- Sayfa ayarları -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gece Okurları | İletişim</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Üst kısım: site adı ve menü -->
+  <header>
+    <h1>İletişim</h1>
+    <p>Bana kitap önerin ya da görüşlerinizi paylaşın</p>
+    <nav>
+      <a href="index.html">Ana Sayfa</a>
+      <a href="fantastik.html">Fantastik</a>
+      <a href="mitolojik.html">Mitolojik</a>
+      <a href="distopik.html">Distopik</a>
+      <!-- Bu sayfada olduğumuz için "aktif" sınıfı burada -->
+      <a href="iletisim.html" class="aktif">İletişim</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Bilgi bölümü -->
+    <section>
+      <h2>Bana ulaşın</h2>
+      <p>Okumamı istediğiniz bir kitap ya da sitemle ilgili bir fikriniz varsa aşağıdaki formu doldurabilirsiniz.</p>
+      <p><strong>E-posta:</strong> ornek@eposta.com</p>
+    </section>
+
+    <!-- İletişim formu -->
+    <section>
+      <h2>Kitap öneri formu</h2>
+      <form action="#" method="post">
+
+        <!-- Ad alanı -->
+        <label for="ad">Adınız</label>
+        <input type="text" id="ad" name="ad" placeholder="Adınızı yazın" required>
+
+        <!-- E-posta alanı: tarayıcı e-posta biçimini kendisi denetler -->
+        <label for="eposta">E-posta</label>
+        <input type="email" id="eposta" name="eposta" placeholder="ornek@eposta.com" required>
+
+        <!-- Tür seçimi: açılır liste -->
+        <label for="tur">Önerdiğiniz kitabın türü</label>
+        <select id="tur" name="tur" required>
+          <option value="">Bir tür seçin</option>
+          <option value="fantastik">Fantastik</option>
+          <option value="mitolojik">Mitolojik</option>
+          <option value="distopik">Distopik</option>
+          <option value="diger">Diğer</option>
+        </select>
+
+        <!-- Kitap adı alanı (zorunlu değil) -->
+        <label for="kitap">Kitabın adı</label>
+        <input type="text" id="kitap" name="kitap" placeholder="Önermek istediğiniz kitap">
+
+        <!-- Mesaj alanı -->
+        <label for="mesaj">Mesajınız</label>
+        <textarea id="mesaj" name="mesaj" rows="5" placeholder="Bu kitabı neden önerdiğinizi yazın" required></textarea>
+
+        <!-- Gönder butonu -->
+        <button type="submit">Gönder</button>
+
+      </form>
+    </section>
+
+    <!-- Diğer sayfalara geçiş butonu -->
+    <section>
+      <a href="index.html" class="buton">Ana Sayfaya Dön</a>
+    </section>
+  </main>
+
+  <!-- Alt bilgi -->
+  <footer>
+    <p>&copy; 2026 Gece Okurları</p>
+  </footer>
+
+</body>
+</html>
